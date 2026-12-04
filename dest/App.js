@@ -35,6 +35,11 @@ function setMapSize(mapSize) {
     // change opacity of spiral
     root.style.setProperty("--spiral-opacity", opacity);
     currentMapSize = mapSize;
+    // update maptext size
+    const mapText = document.getElementById("current-map-text");
+    if (!mapText)
+        return;
+    mapText.style.fontSize = mapSize === MAP_SIZES.SMALL ? "14px" : "30px";
 }
 /** Toggles map between sizes */
 function toggleMapSize() {

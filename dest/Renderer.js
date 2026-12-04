@@ -40,6 +40,31 @@ export function renderArea(container, area) {
     areaImg.id = "AreaImage";
     container.appendChild(areaImg);
 }
+function updateCurrentMapText(currentWorld, currentArea) {
+    const mapText = document.getElementById("current-map-text");
+    // return early if text is missing
+    if (!mapText)
+        return;
+    // get location for current depth
+    let location = "";
+    if (currentWorld == null) { // if in spiral level
+        location = "The Spiral";
+    }
+    else if (currentArea == null) { // if in world level
+        location = currentWorld.name;
+    }
+    else { // if in area level
+        location = `${currentWorld.name} - ${currentArea.name}`;
+    }
+    // set current map text
+    mapText.textContent = `${location}`;
+    /*
+    EX:
+    Current Map: Spiral
+    Current Map: Marleybone
+    Current Map: Marleybone - Digmoore Station
+    */
+}
 export function render(container, zoomlevel, worlds, currentWorld, currentArea) {
     container.innerHTML = "";
     // Inner wrapper so we can scale content without scaling the container/border
@@ -75,5 +100,6 @@ export function render(container, zoomlevel, worlds, currentWorld, currentArea) 
         else
             img?.addEventListener("load", onMainImageLoad);
     }
+    updateCurrentMapText(currentWorld, currentArea);
 }
 //# sourceMappingURL=Renderer.js.map

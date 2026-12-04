@@ -48,6 +48,35 @@ export function renderArea(container: HTMLElement, area: Area): void {
     container.appendChild(areaImg);
 }
 
+function updateCurrentMapText(currentWorld: World | null, currentArea: Area | null): void {
+    const mapText = document.getElementById("current-map-text");
+
+    // return early if text is missing
+    if (!mapText) return
+
+    // get location for current depth
+    let location = ""
+    if (currentWorld == null) {     // if in spiral level
+        location = "The Spiral"
+    }
+    else if (currentArea == null) { // if in world level
+        location = currentWorld.name
+    }
+    else {                          // if in area level
+        location = `${currentWorld.name} - ${currentArea.name}`
+    }
+
+    // set current map text
+    mapText.textContent = `${location}`
+
+    /*
+    EX:
+    Current Map: Spiral
+    Current Map: Marleybone
+    Current Map: Marleybone - Digmoore Station
+    */
+}
+
 export function render(
     container: HTMLElement,
     zoomlevel: number,
@@ -87,4 +116,5 @@ export function render(
         if (img?.complete) onMainImageLoad();
         else img?.addEventListener("load", onMainImageLoad);
     }
+    updateCurrentMapText(currentWorld, currentArea)
 }

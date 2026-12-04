@@ -142,6 +142,31 @@ body {
     margin: 10px;
 }
 
+#map-display {
+    position: relative;
+}
+
+#current-map-text {
+    position: relative;
+    /* left: 25%; */
+    bottom: 10px;
+    z-index: 10;
+
+    margin: 0;
+    /* color: rgb(255, 255, 51); */
+    color: gold;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    pointer-events: none;
+    text-shadow:
+    -1px -1px 0 black,
+     1px -1px 0 black,
+    -1px  1px 0 black,
+     1px  1px 0 black; 
+    transition: transform 0.1s ease-out;
+}
+
 .round-finalization{
     position: fixed; 
     z-index: 9999;         
