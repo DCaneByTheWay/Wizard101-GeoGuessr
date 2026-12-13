@@ -6,6 +6,14 @@ import { startRound, submitGuess, nextRoundButton } from "./GameController.js";
 const spiral = document.getElementById("Spiral");
 const container = document.getElementById("Wizard101GeoGuessrMap");
 const submitButton = document.getElementById("submit-guess-button");
+const fullscreenButton = document.getElementById("fullscreen-button");
+const fullscreenCorners = document.querySelectorAll<HTMLElement>(".fullscreen-corner")
+
+document.addEventListener("fullscreenchange", () => {
+  // edit button styling
+  const rotation = document.fullscreenElement ? "180deg" : "0deg";
+  document.documentElement.style.setProperty("--fullscreen-rotation", rotation);
+});
 
 // disable drag on spiral and children
 spiral!.ondragstart = () => false
@@ -81,6 +89,25 @@ function DebugWorldAreaBoarders(): void {
   render(spiral!, 1, worlds, debugWorld!, null);
 }
 
+/** Returns true if app is fullscreen */
+function isFullscreen(): boolean {
+  return window.innerHeight == screen.height
+}
+
+/** Toggles fullscreen */
+function toggleFullscreen(): void {
+  const root = document.documentElement;
+  // if not fullscreen
+  if (!isFullscreen()) {
+    // enter fullscreen
+    root.requestFullscreen();
+  }
+  else {
+    // exit fullscreen
+    document.exitFullscreen();
+  }
+}
+
 startRound();
 //DebugWorldAreaBoarders();
 // const debugBoarderButton = document.getElementById('debug-boarder-button');
@@ -97,3 +124,4 @@ container!.onmouseleave = () => {
 submitButton!.onclick = submitGuess;
 
 nextRoundButton!.onclick = startRound;
+fullscreenButton!.onclick = toggleFullscreen;
