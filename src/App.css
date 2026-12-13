@@ -128,6 +128,7 @@ body {
     transition: 0.1s ease-out;
 }
 
+/* TODO: make submit button have hover effect like other buttons */
 #submit-guess-button {
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
@@ -263,13 +264,21 @@ body {
     background-repeat: no-repeat;
 }
 
-#settings-gear {
-    position: absolute;
+.top-controls {
+    position: fixed;
     top: 8px;
     right: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+}
+
+#settings-gear {
+    position: static;
     cursor: pointer;
     color: rgb(30, 2, 90);
-    z-index: 10;
     text-shadow:
     -1px -1px 0 gold,
      1px -1px 0 gold,
@@ -279,6 +288,67 @@ body {
 }
 #settings-gear:hover {
   transform: rotate(-45deg);
+}
+
+#fullscreen-button {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    aspect-ratio: 1.62;
+    padding: 0;
+    border: 1px solid gold;
+    border-radius: 30%;
+    background: rgb(30, 2, 90);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+#fullscreen-button:hover {
+    transform: scale(1.05);
+}
+
+#fullscreen-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.fullscreen-corner {
+    position: absolute;
+    width: 20%;
+    height: 20%;
+    border: 2px solid gold;
+}
+
+.fullscreen-corner.top-left {
+    top: 17%;
+    left: 17%;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 60% 0 0;
+}
+
+.fullscreen-corner.top-right {
+    top: 17%;
+    right: 17%;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 0 60% 0 0;
+}
+
+.fullscreen-corner.bottom-left {
+    bottom: 17%;
+    left: 17%;
+    border-top: 0;
+    border-right: 0;
+    border-radius: 0 0 0 60%;
+}
+
+.fullscreen-corner.bottom-right {
+    right: 17%;
+    bottom: 17%;
+    border-top: 0;
+    border-left: 0;
+    border-radius: 0 0 60%;
 }
 
 #settings-dialog {
