@@ -5,6 +5,8 @@ import { startRound, submitGuess, nextRoundButton } from "./GameController.js";
 const spiral = document.getElementById("Spiral");
 const container = document.getElementById("Wizard101GeoGuessrMap");
 const submitButton = document.getElementById("submit-guess-button");
+const fullscreenButton = document.getElementById("fullscreen-button");
+var isFullscreen = false;
 // disable drag on spiral and children
 spiral.ondragstart = () => false;
 init(spiral, worlds);
@@ -65,6 +67,17 @@ function DebugWorldAreaBoarders() {
     setMapSize(MAP_SIZES.MEDIUM);
     render(spiral, 1, worlds, debugWorld, null);
 }
+/** Toggles fullscreen */
+function toggleFullscreen() {
+    if (isFullscreen) {
+        const root = document.documentElement;
+        root.requestFullscreen();
+    }
+    else {
+        document.exitFullscreen();
+    }
+    isFullscreen = !isFullscreen;
+}
 startRound();
 //DebugWorldAreaBoarders();
 // const debugBoarderButton = document.getElementById('debug-boarder-button');
@@ -79,4 +92,5 @@ container.onmouseleave = () => {
 };
 submitButton.onclick = submitGuess;
 nextRoundButton.onclick = startRound;
+fullscreenButton.onclick = toggleFullscreen;
 //# sourceMappingURL=App.js.map
