@@ -7,7 +7,13 @@ const spiral = document.getElementById("Spiral");
 const container = document.getElementById("Wizard101GeoGuessrMap");
 const submitButton = document.getElementById("submit-guess-button");
 const fullscreenButton = document.getElementById("fullscreen-button");
-var isFullscreen = false
+const fullscreenCorners = document.querySelectorAll<HTMLElement>(".fullscreen-corner")
+
+document.addEventListener("fullscreenchange", () => {
+  // edit button styling
+  const rotation = document.fullscreenElement ? "180deg" : "0deg";
+  document.documentElement.style.setProperty("--fullscreen-rotation", rotation);
+});
 
 // disable drag on spiral and children
 spiral!.ondragstart = () => false
@@ -83,17 +89,23 @@ function DebugWorldAreaBoarders(): void {
   render(spiral!, 1, worlds, debugWorld!, null);
 }
 
+/** Returns true if app is fullscreen */
+function isFullscreen(): boolean {
+  return window.innerHeight == screen.height
+}
+
 /** Toggles fullscreen */
 function toggleFullscreen(): void {
-  if (isFullscreen) {
-    const root = document.documentElement;
+  const root = document.documentElement;
+  // if not fullscreen
+  if (!isFullscreen()) {
+    // enter fullscreen
     root.requestFullscreen();
   }
   else {
+    // exit fullscreen
     document.exitFullscreen();
   }
-
-  isFullscreen = !isFullscreen
 }
 
 startRound();

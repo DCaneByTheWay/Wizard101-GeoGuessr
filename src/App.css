@@ -6,6 +6,7 @@
     --world-icons-height: 36px;
     --difficulty-bar-width: 240px;
     --difficulty-bar-background: linear-gradient(to right, #44cc44, #ffcc00, #ff3300);
+    --fullscreen-rotation: 0deg;
 }
 
 #title {
@@ -317,6 +318,7 @@ body {
     width: 20%;
     height: 20%;
     border: 2px solid gold;
+    rotate: var(--fullscreen-rotation);
 }
 
 .fullscreen-corner.top-left {
