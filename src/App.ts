@@ -7,7 +7,8 @@ const spiral = document.getElementById("Spiral");
 const container = document.getElementById("Wizard101GeoGuessrMap");
 const submitButton = document.getElementById("submit-guess-button");
 const fullscreenButton = document.getElementById("fullscreen-button");
-const fullscreenCorners = document.querySelectorAll<HTMLElement>(".fullscreen-corner")
+const fullscreenCorners = document.querySelectorAll<HTMLElement>(".fullscreen-corner");
+export const currentGamemode = "five-round";
 
 document.addEventListener("fullscreenchange", () => {
   // edit button styling
@@ -111,7 +112,7 @@ function toggleFullscreen(): void {
 }
 
 // start game
-startGame("five-round");
+startGame(currentGamemode);
 //DebugWorldAreaBoarders();
 // const debugBoarderButton = document.getElementById('debug-boarder-button');
 // debugBoarderButton!.onclick = DebugWorldAreaBoarders;
