@@ -1,7 +1,7 @@
 import { init, saveAndScaleTransform, restoreTransform } from "./ZoomController.js";
 import { worlds } from "./WorldData.js";
 import { render } from "./Renderer.js";
-import { startRound, submitGuess, nextRoundButton, startGame } from "./GameController.js";
+import { submitGuess, nextRoundButton, startGame, handleNextRound } from "./GameController.js";
 
 const spiral = document.getElementById("Spiral");
 const container = document.getElementById("Wizard101GeoGuessrMap");
@@ -105,12 +105,13 @@ function toggleFullscreen(): void {
   else {
     // exit fullscreen
     document.exitFullscreen();
+    //TODO: fix bug where user cannot exit fullscreen if window zoom is not 100%
     //TODO: fix bug where exit misbehaves when user enters fullscreen via f11
   }
 }
 
 // start game
-startGame("endless");
+startGame("five-round");
 //DebugWorldAreaBoarders();
 // const debugBoarderButton = document.getElementById('debug-boarder-button');
 // debugBoarderButton!.onclick = DebugWorldAreaBoarders;
@@ -125,5 +126,5 @@ container!.onmouseleave = () => {
 };
 submitButton!.onclick = submitGuess;
 
-nextRoundButton!.onclick = startRound;
+nextRoundButton!.addEventListener("click", handleNextRound);
 fullscreenButton!.onclick = toggleFullscreen;

@@ -2,7 +2,7 @@ import { getLevelKey, getTransform, resetToSpiral } from "./ZoomController.js";
 import { Difficulty, guessImages, GuessImage, difficultyToString, difficultyToValue } from "./ImageData.js";
 import { World, Area, worlds, ArcID, arcs } from "./WorldData.js";
 import { currentMarkSrc, setMarkSkinButtonSrc, setMarkSrc } from "./Settings.js";
-import { isSessionComplete, recordRound, startSession, GameModeId } from "./GameSession.js";
+import { isSessionComplete, recordRound, startSession, getSessionSummary, type GameModeId } from "./GameSession.js";
 
 const markerSize = 30;
 const answerMarkerSize = markerSize*2;
@@ -35,6 +35,7 @@ let lastNonGoofyMarkerSrc = currentMarkSrc;
 let currentMarker: {key: string, xPercent: number, yPercent: number} | null = null;
 let currentAnswerMarker: {key: string, xPercent: number, yPercent: number} | null = null;
 let hasSubmittedGuess = false;
+export let showingFinalResults = false;
 
 export let enabledWorlds = new Set(
     arcs.flatMap(arc => arc.worlds)
@@ -47,6 +48,9 @@ const scoreBreakdown = document.getElementById("score-breakdown");
 export const nextRoundButton = document.getElementById("next-round-button");
 const imgDifficulty = document.getElementById("img-difficulty");
 const difficultyBarFill = document.querySelector<HTMLDivElement>(".difficulty-bar-fill");
+
+const roundScoreElements = document.querySelectorAll<HTMLElement>(".round-score-value");
+const totalScoreElement = document.querySelector<HTMLElement>(".total-score-value");
 
 let currentGuessImage: GuessImage | null = null;
 
@@ -107,7 +111,13 @@ export function startRound(): void {
 }
 
 export function startGame(modeId: GameModeId): void {
+    showingFinalResults = false;
     startSession(modeId);
+    updateScoreTracker();
+
+    scoreBreakdown!.style.display = "";
+    nextRoundButton!.textContent = "Next";
+
     startRound();
 }
 
@@ -121,12 +131,21 @@ export function submitGuess(): void {
     hasSubmittedGuess = true;
     const answerMark = currentGuessImage?.solutionMarker!;
     const score = getCalculatedScore(currentMarker, answerMark);
+
+    // record round and update visually
+    console.log('fat balls')
     recordRound(score);
+    updateScoreTracker();
 
     if (isSessionComplete()) {
-        // TODO: create UI for session complete (results summary)
+        nextRoundButton!.textContent = "Get Results";
     }
-
+    else {
+        nextRoundButton!.textContent = "Next";
+    }
+    
+    scoreDisplay!.textContent = `You Scored ${score.toFixed(0)}/${MAX_SCORE}`
+    scoreBreakdown!.style.display = "";
     roundFinalizationDiv!.style.visibility = "visible";
 
     // place answer mark on map
@@ -135,7 +154,7 @@ export function submitGuess(): void {
     currentAnswerMarker = answerMark;
     // TODO: draw visual line connecting guess marker and answer marker
 
-    scoreDisplay!.textContent = `You Scored ${score.toFixed(0).toString()}/${MAX_SCORE}!`;
+    //scoreDisplay!.textContent = `You Scored ${score.toFixed(0).toString()}/${MAX_SCORE}!`;
     
     const [, , guessArea] = currentMarker.key.split(":");
     const [, answerWorld, answerArea] = answerMark.key.split(":");
@@ -146,6 +165,42 @@ export function submitGuess(): void {
     }
     else {
         scoreBreakdown!.textContent = `${formatWorldName(answerWorld!)}: ${answerArea}`;
+    }
+}
+
+export function isShowingFinalResults(): boolean {
+    return showingFinalResults;
+}
+
+export function handleNextRound(): void {
+    if (isSessionComplete()) {
+        if (!showingFinalResults) {
+            showingFinalResults = true;
+            scoreBreakdown!.style.display = "none";
+
+            const { totalScore } = getSessionSummary();
+            scoreDisplay!.textContent = `Total Score: ${totalScore.toFixed(0)}/25000!`
+    
+            nextRoundButton!.textContent = "Play Again!";
+        }
+        else {
+            startGame("five-round");
+        }
+        return;
+    }
+    startRound();
+}
+
+function updateScoreTracker(): void {
+    const summary = getSessionSummary();
+
+    roundScoreElements.forEach((element, index) => {
+        const score = summary.roundScores[index];
+        element.textContent = score === undefined ? "-" : score.toFixed(0);
+    });
+
+    if (totalScoreElement) {
+        totalScoreElement.textContent = summary.totalScore.toFixed(0);
     }
 }
 

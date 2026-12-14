@@ -31,6 +31,7 @@ export const GAME_MODES: Record<GameModeId, GameMode> = {
 
 let currentMode: GameMode | null = null;
 let roundsPlayed = 0;
+let roundScores: number[] = [];
 let totalScore = 0;
 let elapsedSeconds = 0;
 let remainingSeconds: number | null = null;
@@ -39,6 +40,7 @@ export function startSession(modeId: GameModeId): void {
     currentMode = GAME_MODES[modeId];
     roundsPlayed = 0;
     totalScore = 0;
+    roundScores = [];
     elapsedSeconds = 0;
     remainingSeconds = currentMode.timer.timeLimitSeconds;
 }
@@ -46,6 +48,9 @@ export function startSession(modeId: GameModeId): void {
 export function recordRound(score: number): void {
     roundsPlayed++;
     totalScore += score;
+    roundScores.push(score);
+    console.log(roundScores);
+    console.log(roundsPlayed);
 }
 
 export function tick(): void {
@@ -80,6 +85,7 @@ export function getSessionSummary() {
     return {
         mode: currentMode,
         roundsPlayed,
+        roundScores,
         totalScore
     };
 }

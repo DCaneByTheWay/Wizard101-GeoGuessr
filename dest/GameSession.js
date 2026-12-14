@@ -14,6 +14,7 @@ export const GAME_MODES = {
 };
 let currentMode = null;
 let roundsPlayed = 0;
+let roundScores = [];
 let totalScore = 0;
 let elapsedSeconds = 0;
 let remainingSeconds = null;
@@ -21,12 +22,16 @@ export function startSession(modeId) {
     currentMode = GAME_MODES[modeId];
     roundsPlayed = 0;
     totalScore = 0;
+    roundScores = [];
     elapsedSeconds = 0;
     remainingSeconds = currentMode.timer.timeLimitSeconds;
 }
 export function recordRound(score) {
     roundsPlayed++;
     totalScore += score;
+    roundScores.push(score);
+    console.log(roundScores);
+    console.log(roundsPlayed);
 }
 export function tick() {
     // inc seconds played
@@ -53,6 +58,7 @@ export function getSessionSummary() {
     return {
         mode: currentMode,
         roundsPlayed,
+        roundScores,
         totalScore
     };
 }

@@ -1,5 +1,6 @@
-import { GameModeId } from "./GameSession.js";
+import { type GameModeId } from "./GameSession.js";
 export declare const GOOFY_MARKER_SRC = "./Images/Markers/(Icon)_Shadow_Trickster.png";
+export declare let showingFinalResults: boolean;
 export declare let enabledWorlds: Set<string>;
 export declare const nextRoundButton: HTMLElement | null;
 export declare function setBackgroundImage(src: string): void;
@@ -7,6 +8,8 @@ export declare function startRound(): void;
 export declare function startGame(modeId: GameModeId): void;
 /** Submits location of current marker */
 export declare function submitGuess(): void;
+export declare function isShowingFinalResults(): boolean;
+export declare function handleNextRound(): void;
 /** Takes guessMark and answerMark, and returns score for the round */
 export declare function getCalculatedScore(guessMark: {
     key: string;
