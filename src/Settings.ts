@@ -1,4 +1,6 @@
-import { rerenderMarkers, setLastNonGoofyMarkerSrc, enabledWorlds, startRound,} from "./GameController.js";
+import { currentGamemode } from "./App.js";
+import { rerenderMarkers, setLastNonGoofyMarkerSrc, enabledWorlds, startRound, startGame,} from "./GameController.js";
+import { startSession } from "./GameSession.js";
 import { arcs } from "./WorldData.js";
 import { setZoomSpeed, setDefaultZoomSpeed} from "./ZoomController.js";
 
@@ -85,9 +87,9 @@ function updateSettings(): void {
 
     const success = updateSelectedWorlds() && updateSelectedDifficulties();
 
-    // if both successful, start new round with new applied settings
+    // if both successful, start new game with new applied settings
     if (success)
-        startRound();
+        startGame(currentGamemode);
 }
 
 function showUpdateSelectedArcsSubmitButton(): void {

@@ -17,6 +17,7 @@ export declare function isSessionComplete(): boolean;
 export declare function getSessionSummary(): {
     mode: GameMode | null;
     roundsPlayed: number;
+    roundScores: number[];
     totalScore: number;
 };
 //# sourceMappingURL=GameSession.d.ts.map

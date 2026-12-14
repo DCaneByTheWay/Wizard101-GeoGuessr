@@ -1,4 +1,5 @@
-import { rerenderMarkers, setLastNonGoofyMarkerSrc, enabledWorlds, startRound, } from "./GameController.js";
+import { currentGamemode } from "./App.js";
+import { rerenderMarkers, setLastNonGoofyMarkerSrc, enabledWorlds, startGame, } from "./GameController.js";
 import { arcs } from "./WorldData.js";
 import { setZoomSpeed, setDefaultZoomSpeed } from "./ZoomController.js";
 const settingsGear = document.getElementById("settings-gear");
@@ -64,9 +65,9 @@ function updateSelectedWorlds() {
 }
 function updateSettings() {
     const success = updateSelectedWorlds() && updateSelectedDifficulties();
-    // if both successful, start new round with new applied settings
+    // if both successful, start new game with new applied settings
     if (success)
-        startRound();
+        startGame(currentGamemode);
 }
 function showUpdateSelectedArcsSubmitButton() {
     // if hidden, reveal button

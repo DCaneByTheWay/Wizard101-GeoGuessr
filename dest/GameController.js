@@ -2,7 +2,7 @@ import { getLevelKey, getTransform, resetToSpiral } from "./ZoomController.js";
 import { Difficulty, guessImages, difficultyToString, difficultyToValue } from "./ImageData.js";
 import { worlds, arcs } from "./WorldData.js";
 import { currentMarkSrc, setMarkSkinButtonSrc, setMarkSrc } from "./Settings.js";
-import { isSessionComplete, recordRound, startSession } from "./GameSession.js";
+import { isSessionComplete, recordRound, startSession, getSessionSummary } from "./GameSession.js";
 const markerSize = 30;
 const answerMarkerSize = markerSize * 2;
 const imageElement = document.getElementById("guess-image");
@@ -28,6 +28,7 @@ let lastNonGoofyMarkerSrc = currentMarkSrc;
 let currentMarker = null;
 let currentAnswerMarker = null;
 let hasSubmittedGuess = false;
+export let showingFinalResults = false;
 export let enabledWorlds = new Set(arcs.flatMap(arc => arc.worlds));
 const roundFinalizationDiv = document.querySelector(".round-finalization");
 const submitAnswerButton = document.getElementById("submit-guess-button");
@@ -36,6 +37,8 @@ const scoreBreakdown = document.getElementById("score-breakdown");
 export const nextRoundButton = document.getElementById("next-round-button");
 const imgDifficulty = document.getElementById("img-difficulty");
 const difficultyBarFill = document.querySelector(".difficulty-bar-fill");
+const roundScoreElements = document.querySelectorAll(".round-score-value");
+const totalScoreElement = document.querySelector(".total-score-value");
 let currentGuessImage = null;
 // max score for a perfect guess
 const MAX_SCORE = 5000;
@@ -83,7 +86,11 @@ export function startRound() {
     }
 }
 export function startGame(modeId) {
+    showingFinalResults = false;
     startSession(modeId);
+    updateScoreTracker();
+    scoreBreakdown.style.display = "";
+    nextRoundButton.textContent = "Next";
     startRound();
 }
 /** Submits location of current marker */
@@ -97,17 +104,25 @@ export function submitGuess() {
     hasSubmittedGuess = true;
     const answerMark = currentGuessImage?.solutionMarker;
     const score = getCalculatedScore(currentMarker, answerMark);
+    // record round and update visually
+    console.log('fat balls');
     recordRound(score);
+    updateScoreTracker();
     if (isSessionComplete()) {
-        // TODO: create UI for session complete (results summary)
+        nextRoundButton.textContent = "Get Results";
     }
+    else {
+        nextRoundButton.textContent = "Next";
+    }
+    scoreDisplay.textContent = `You Scored ${score.toFixed(0)}/${MAX_SCORE}`;
+    scoreBreakdown.style.display = "";
     roundFinalizationDiv.style.visibility = "visible";
     // place answer mark on map
     placeAnswerMarker();
     // store answer mark again, in case we are on an incorrect map
     currentAnswerMarker = answerMark;
     // TODO: draw visual line connecting guess marker and answer marker
-    scoreDisplay.textContent = `You Scored ${score.toFixed(0).toString()}/${MAX_SCORE}!`;
+    //scoreDisplay!.textContent = `You Scored ${score.toFixed(0).toString()}/${MAX_SCORE}!`;
     const [, , guessArea] = currentMarker.key.split(":");
     const [, answerWorld, answerArea] = answerMark.key.split(":");
     if (guessArea == answerArea) {
@@ -116,6 +131,35 @@ export function submitGuess() {
     }
     else {
         scoreBreakdown.textContent = `${formatWorldName(answerWorld)}: ${answerArea}`;
+    }
+}
+export function isShowingFinalResults() {
+    return showingFinalResults;
+}
+export function handleNextRound() {
+    if (isSessionComplete()) {
+        if (!showingFinalResults) {
+            showingFinalResults = true;
+            scoreBreakdown.style.display = "none";
+            const { totalScore } = getSessionSummary();
+            scoreDisplay.textContent = `Total Score: ${totalScore.toFixed(0)}/25000!`;
+            nextRoundButton.textContent = "Play Again!";
+        }
+        else {
+            startGame("five-round");
+        }
+        return;
+    }
+    startRound();
+}
+function updateScoreTracker() {
+    const summary = getSessionSummary();
+    roundScoreElements.forEach((element, index) => {
+        const score = summary.roundScores[index];
+        element.textContent = score === undefined ? "-" : score.toFixed(0);
+    });
+    if (totalScoreElement) {
+        totalScoreElement.textContent = summary.totalScore.toFixed(0);
     }
 }
 /** Takes two marks and returns distance */
