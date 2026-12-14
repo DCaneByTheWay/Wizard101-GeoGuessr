@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="src/App.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <body>
-    
+
     <div class="round-finalization">
         <p id="score-display"></p>
         <p id="score-breakdown"></p>
@@ -15,13 +15,44 @@
     
     <!-- <div id="settings-gear">⚙</div> -->
     <div class="top-controls">
-        <button id="fullscreen-button" type="button" aria-label="Toggle fullscreen" title="Toggle fullscreen">
-            <span class="fullscreen-corner top-left" aria-hidden="true"></span>
-            <span class="fullscreen-corner top-right" aria-hidden="true"></span>
-            <span class="fullscreen-corner bottom-left" aria-hidden="true"></span>
-            <span class="fullscreen-corner bottom-right" aria-hidden="true"></span>
-        </button>
-        <i id="settings-gear" class="fa fa-gear" style="font-size:36px"></i>
+
+        <div class="session-score-tracker">
+            <span id="tracker-label">ROUND</span>
+            <div class="round-score">
+                <span class="round-label">1</span>
+                <span class="round-score-value">-</span>
+            </div>
+            <div class="round-score">
+                <span class="round-label">2</span>
+                <span class="round-score-value">-</span>
+            </div>
+            <div class="round-score">
+                <span class="round-label">3</span>
+                <span class="round-score-value">-</span>
+            </div>
+            <div class="round-score">
+                <span class="round-label">4</span>
+                <span class="round-score-value">-</span>
+            </div>
+            <div class="round-score">
+                <span class="round-label">5</span>
+                <span class="round-score-value">-</span>
+            </div>
+            <div class="session-total">
+                <span class="total-label">TOTAL</span>
+                <span class="total-score-value">-</span>
+            </div>
+        </div>
+
+        <div class="top-control-buttons">
+            <button id="fullscreen-button" type="button" aria-label="Toggle fullscreen" title="Toggle fullscreen">
+                <span class="fullscreen-corner top-left" aria-hidden="true"></span>
+                <span class="fullscreen-corner top-right" aria-hidden="true"></span>
+                <span class="fullscreen-corner bottom-left" aria-hidden="true"></span>
+                <span class="fullscreen-corner bottom-right" aria-hidden="true"></span>
+            </button>
+            <i id="settings-gear" class="fa fa-gear" style="font-size:36px"></i>
+        </div>
     </div>
 
     <dialog id="mark-skin-dialog">
