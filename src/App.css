@@ -353,7 +353,7 @@ body {
     font-weight: 900;
 }
 
-.round-value {
+.round-score-value {
     min-height: 16px;
     margin-top: 3px;
 
@@ -372,7 +372,7 @@ body {
     color: rgb(133, 133, 230);
 }
 
-.total-value {
+.total-score-value {
     margin-top: 3px;
     font-size: 16px;
     font-weight: 900;
