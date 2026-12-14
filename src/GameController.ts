@@ -1,7 +1,8 @@
 import { getLevelKey, getTransform, resetToSpiral } from "./ZoomController.js";
 import { Difficulty, guessImages, GuessImage, difficultyToString, difficultyToValue } from "./ImageData.js";
 import { World, Area, worlds, ArcID, arcs } from "./WorldData.js";
-import { currentMarkSrc, setMarkSkinButtonSrc, setMarkSrc} from "./Settings.js";
+import { currentMarkSrc, setMarkSkinButtonSrc, setMarkSrc } from "./Settings.js";
+import { isSessionComplete, recordRound, startSession, GameModeId } from "./GameSession.js";
 
 const markerSize = 30;
 const answerMarkerSize = markerSize*2;
@@ -105,6 +106,11 @@ export function startRound(): void {
     }
 }
 
+export function startGame(modeId: GameModeId): void {
+    startSession(modeId);
+    startRound();
+}
+
 /** Submits location of current marker */
 export function submitGuess(): void {
     // return early if no marker placed yet
@@ -115,7 +121,11 @@ export function submitGuess(): void {
     hasSubmittedGuess = true;
     const answerMark = currentGuessImage?.solutionMarker!;
     const score = getCalculatedScore(currentMarker, answerMark);
-    // TODO: preserve score through multiple rounds
+    recordRound(score);
+
+    if (isSessionComplete()) {
+        // TODO: create UI for session complete (results summary)
+    }
 
     roundFinalizationDiv!.style.visibility = "visible";
 
@@ -123,6 +133,7 @@ export function submitGuess(): void {
     placeAnswerMarker();
     // store answer mark again, in case we are on an incorrect map
     currentAnswerMarker = answerMark;
+    // TODO: draw visual line connecting guess marker and answer marker
 
     scoreDisplay!.textContent = `You Scored ${score.toFixed(0).toString()}/${MAX_SCORE}!`;
     
